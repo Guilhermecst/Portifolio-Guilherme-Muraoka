@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guilherme Muraoka — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&family=Oswald:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f0ead6;
+    --acid: #c8ff00;
+    --blood: #cc1100;
+    --rust: #d4522a;
+    --ink: #1a1a1a;
+    --paper: #e8dfc8;
+    --torn: #b5a890;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* SCANLINE EFFECT */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 4px solid var(--acid);
+    overflow: hidden;
+    padding: 4rem 2rem 2rem;
+  }
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(200,255,0,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(204,17,0,0.08) 0%, transparent 50%),
+      var(--black);
+  }
+
+  .header-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,255,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,255,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    border: 4px solid var(--blood);
+    color: var(--blood);
+    padding: 0.4rem 0.8rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    transform: rotate(8deg);
+    font-weight: 700;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .role-tag {
+    display: inline-block;
+    background: var(--acid);
+    color: var(--black);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    padding: 0.3rem 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    clip-path: polygon(0 0, 97% 0, 100% 50%, 97% 100%, 0 100%);
+  }
+
+  h1.hero-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  h1.hero-name .slash {
+    color: var(--acid);
+    display: inline;
+  }
+
+  h1.hero-name .last {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  h1.hero-name .last.glitch-wrap::before,
+  h1.hero-name .last.glitch-wrap::after {
+    -webkit-text-stroke: 2px currentColor;
+    color: transparent;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--torn);
+    letter-spacing: 0.3em;
+    margin: 1.5rem 0 2rem;
+    text-transform: uppercase;
+  }
+
+  .hero-bio {
+    max-width: 560px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #aaa;
+    border-left: 2px solid var(--acid);
+    padding-left: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    border: 1px solid #333;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-link::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--acid);
+  }
+
+  .contact-link:hover {
+    border-color: var(--acid);
+    color: var(--acid);
+    background: rgba(200,255,0,0.05);
+  }
+
+  .contact-link svg {
+    width: 16px; height: 16px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #444;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-align: center;
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--acid);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--acid);
+    margin-top: 0.8rem;
+  }
+
+  /* ===== PROJECTS ===== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: #222;
+    border: 1.5px solid #222;
+  }
+
+  .project-card {
+    background: var(--ink);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--acid);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .project-card:hover {
+    background: #141414;
+  }
+
+  .project-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #1e1e1e;
+    position: absolute;
+    right: 1.5rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #333;
+    color: #777;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .tag.accent {
+    border-color: var(--acid);
+    color: var(--acid);
+  }
+
+  .project-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+  }
+
+  .project-desc {
+    font-size: 0.82rem;
+    color: #888;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-stack {
+    border-top: 1px solid #222;
+    padding-top: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .stack-label {
+    font-size: 0.65rem;
+    color: #444;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .stack-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .stack-item {
+    font-size: 0.7rem;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 0.15rem 0.5rem;
+    color: #666;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--acid);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+
+  .project-link:hover {
+    gap: 0.8rem;
+  }
+
+  .project-link::after {
+    content: '→';
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  @media (max-width: 640px) {
+    .skills-wrapper { grid-template-columns: 1fr; }
+  }
+
+  .skill-group-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--acid);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #222;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name {
+    font-size: 0.82rem;
+    color: #ccc;
+  }
+
+  .skill-bar-wrap {
+    width: 60%;
+    height: 3px;
+    background: #1e1e1e;
+    position: relative;
+  }
+
+  .skill-bar {
+    position: absolute;
+    top: 0; left: 0; height: 100%;
+    background: var(--acid);
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .exp-item {
+    border-left: 2px solid #222;
+    padding-left: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    background: var(--acid);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+
+  .exp-company {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-role {
+    font-size: 0.75rem;
+    color: var(--acid);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-period {
+    font-size: 0.7rem;
+    color: #555;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .exp-clients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .client-badge {
+    font-size: 0.65rem;
+    border: 1px solid #333;
+    padding: 0.2rem 0.6rem;
+    color: #777;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    font-size: 0.82rem;
+    color: #777;
+    line-height: 1.7;
+  }
+
+  .exp-bullets li::before {
+    content: '// ';
+    color: var(--acid);
+  }
+
+  /* ===== EDUCATION ===== */
+  .edu-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    margin-bottom: 3rem;
+  }
+
+  .edu-card {
+    background: var(--ink);
+    padding: 1.8rem;
+  }
+
+  .edu-degree {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-school {
+    font-size: 0.75rem;
+    color: var(--acid);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-period {
+    font-size: 0.7rem;
+    color: #555;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 4px solid var(--acid);
+    padding: 3rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--ink);
+  }
+
+  .footer-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-link {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover { color: var(--acid); }
+
+  /* SEPARATORS */
+  .divider {
+    border: none;
+    border-top: 1px solid #1a1a1a;
+    margin: 0;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--acid);
+    padding: 0.6rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===== PROPER GLITCH EFFECT ===== */
+  .glitch-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-wrap::before,
+  .glitch-wrap::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    font-family: 'Oswald', sans-serif;
+    font-size: inherit;
+    font-weight: 700;
+    line-height: inherit;
+    text-transform: uppercase;
+    letter-spacing: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .glitch-wrap::before {
+    color: #ff003c;
+    text-shadow: 2px 0 #ff003c;
+    clip-path: polygon(0 20%, 100% 20%, 100% 35%, 0 35%);
+    animation: glitch-top 3s infinite linear;
+    opacity: 0;
+  }
+
+  .glitch-wrap::after {
+    color: var(--acid);
+    text-shadow: -2px 0 var(--acid);
+    clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%);
+    animation: glitch-bot 6s infinite linear;
+    opacity: 0;
+  }
+
+  @keyframes glitch-top {
+    0%,  87%,  100% { opacity: 0; transform: none; }
+    88% { opacity: 1; transform: translateX(-6px); clip-path: polygon(0 15%, 100% 15%, 100% 32%, 0 32%); }
+    89% { opacity: 1; transform: translateX(5px);  clip-path: polygon(0 48%, 100% 48%, 100% 60%, 0 60%); }
+    90% { opacity: 1; transform: translateX(-3px); clip-path: polygon(0 5%,  100% 5%,  100% 18%, 0 18%); }
+    91% { opacity: 0; }
+  }
+
+  @keyframes glitch-bot {
+    0%,  87%,  100% { opacity: 0; transform: none; }
+    88% { opacity: 1; transform: translateX(6px);  clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%); }
+    89% { opacity: 1; transform: translateX(-4px); clip-path: polygon(0 82%, 100% 82%, 100% 95%, 0 95%); }
+    90% { opacity: 1; transform: translateX(3px);  clip-path: polygon(0 70%, 100% 70%, 100% 85%, 0 85%); }
+    91% { opacity: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .stamp { display: none; }
+  }
+
+  /* ===== DATA CANVAS ===== */
+  #data-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    opacity: 0.35;
+  }
+
+  /* ===== TERMINAL BLOCK ===== */
+  .terminal-block {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-left: 2px solid var(--acid);
+    margin: 1.8rem 0 1.2rem;
+    max-width: 480px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  .terminal-bar {
+    background: #1a1a1a;
+    padding: 0.5rem 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid #222;
+  }
+
+  .t-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .t-label {
+    font-size: 0.65rem;
+    color: #444;
+    letter-spacing: 0.05em;
+    margin-left: 0.5rem;
+  }
+
+  .terminal-body {
+    padding: 0.8rem 1rem;
+    line-height: 1.9;
+  }
+
+  .t-prompt { color: var(--acid); margin-right: 0.5rem; }
+  .t-out { color: #555; padding-left: 1rem; }
+  .t-green { color: #27c93f; margin-right: 0.4rem; }
+  .t-acid { color: var(--acid); }
+
+  .t-blink { animation: blink 1s step-end infinite; }
+
+  /* ===== PROJECT IMAGE PREVIEW ===== */
+  .project-preview {
+    position: relative;
+    margin-bottom: 1.4rem;
+    overflow: hidden;
+    border: 1px solid #222;
+  }
+
+  .project-preview img {
+    width: 100%;
+    display: block;
+    filter: grayscale(30%) contrast(1.05);
+    transition: filter 0.3s, transform 0.4s;
+  }
+
+  .project-card:hover .project-preview img {
+    filter: grayscale(0%) contrast(1.1);
+    transform: scale(1.03);
+  }
+
+  .project-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(10,10,10,0.8) 100%);
+    pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════
+     Y2K / EARLY-2000s LAYER
+  ═══════════════════════════════════════ */
+
+  /* ── CURSOR GLOW ── */
+  .cursor-glow {
+    position: fixed;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--acid);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+    filter: blur(4px);
+    opacity: 0.75;
+    transition: left 0.04s, top 0.04s;
+  }
+
+  /* ── HEADER: SYS INFO CORNERS ── */
+  .y2k-corner {
+    position: absolute;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(200,255,0,0.2);
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+    user-select: none;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .y2k-corner.tl { bottom: 4rem; right: 1.8rem; text-align: right; }
+
+  /* ── PROJECT CARD: WINDOW CHROME ── */
+  .project-chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: linear-gradient(180deg, #252525 0%, #111 100%);
+    border-bottom: 1px solid #2e2e2e;
+    border-top: 1px solid #3a3a3a;
+    padding: 0.4rem 0.7rem;
+    margin: -2rem -2rem 1.4rem -2rem;
+  }
+  .chrome-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .chrome-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #444;
+    letter-spacing: 0.08em;
+    flex: 1;
+    text-align: center;
+    padding-right: 20px;
+  }
+
+  /* ── SKILL BARS: SEGMENTED ── */
+  .skill-bar-wrap {
+    height: 8px;
+  }
+  .skill-bar {
+    height: 8px;
+  }
+  .skill-bar-segs {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 9px,
+      #0a0a0a 9px, #0a0a0a 10px
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ── FOOTER: Y2K BADGE ── */
+  .y2k-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.55rem;
+    color: #272727;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid #1c1c1c;
+    padding: 0.3rem 0.6rem;
+    white-space: nowrap;
+  }
+  .y2k-badge span { color: var(--acid); opacity: 0.5; }
+
+  /* ── MARQUEE: bevel border ── */
+  .marquee-wrap {
+    border-top: 2px solid #e8ff80;
+    border-bottom: 2px solid #6a8800;
+  }
+
+  /* ── CONTACT LINKS: bevel style ── */
+  .contact-link:hover {
+    border-top-color: var(--acid) !important;
+    border-left-color: var(--acid) !important;
+    border-bottom-color: #6a8800 !important;
+    border-right-color: #6a8800 !important;
+  }
+
+  /* ── SECTION TITLE: scanline flicker on hover ── */
+  .section-title:hover .glitch-wrap {
+    animation-duration: 3s;
+  }
+
+  /* ── STAMP: bevel ── */
+  .stamp {
+    border-top-color: #ff4444 !important;
+    border-left-color: #ff4444 !important;
+    border-bottom-color: #ff4444 !important;
+    border-right-color: #ff4444 !important;
+    border-width: 3px !important;
+  }
+
+  /* ── PROJECT CARD: inset shadow ── */
+  .project-card {
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.4);
+  }
+
+  /* ── HEADER: vignette ── */
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ── PROGRESS bar glow ── */
+  .skill-bar {
+    box-shadow: 0 0 6px rgba(200,255,0,0.4);
+  }
+
+  /* ── SECTION divider as pixel rule ── */
+  .pixel-rule {
+    border: none;
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--acid) 0px, var(--acid) 4px,
+      transparent 4px, transparent 8px
+    );
+    opacity: 0.18;
+    margin: 0;
+  }
+
+
+  /* section-title glitch sizing + stagger */
+  .section-title .glitch-wrap::before,
+  .section-title .glitch-wrap::after {
+    font-size: inherit;
+    font-weight: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+  .section-title:nth-of-type(1) .glitch-wrap::before,
+  .section-title:nth-of-type(1) .glitch-wrap::after { animation-delay: 0s; }
+  .section-title:nth-of-type(2) .glitch-wrap::before,
+  .section-title:nth-of-type(2) .glitch-wrap::after { animation-delay: 1.5s; }
+  .section-title:nth-of-type(3) .glitch-wrap::before,
+  .section-title:nth-of-type(3) .glitch-wrap::after { animation-delay: 3s; }
+  .section-title:nth-of-type(4) .glitch-wrap::before,
+  .section-title:nth-of-type(4) .glitch-wrap::after { animation-delay: 4.5s; }
+
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="cg"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-bg"></div>
+  <div class="header-grid"></div>
+  <canvas id="data-canvas"></canvas>
+  <div class="y2k-corner tl">SYS://PORTFOLIO_v2.0 &nbsp;[ONLINE]<br>USER: GUILHERME_MURAOKA<br>STATUS: READY</div>
+
+  <div class="stamp">DISPONÍVEL</div>
+
+  <div class="header-content">
+    <div class="role-tag">// Data Analyst</div>
+
+    <h1 class="hero-name">
+      <span class="glitch-wrap" data-text="Guilherme">Guilherme</span><br>
+      <span class="slash">/</span><span class="glitch-wrap last" data-text="Muraoka">Muraoka</span>
+    </h1>
+
+    <p class="hero-subtitle">Python · SQL · Power BI · ETL · Machine Learning</p>
+
+    <p class="hero-bio">
+      Analista de Dados com +3 anos de experiência em extração, tratamento e
+      visualização de dados. Atuei em projetos para Natura, Claro e PepsiCo.
+      Especialista em Data Quality, MDM e automação de pipelines de ETL.
+      Pós-graduando em Data Analytics pela FIAP.
+    </p>
+
+    <div class="contact-bar">
+      <a href="https://www.linkedin.com/in/silva-guilherme-costa/" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/Guilhermecst" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="https://wa.me/5511932905813" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        +55 (11) 93290-5813
+      </a>
+      <a href="mailto:silva.guilhermecst@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">▼ &nbsp; SCROLL &nbsp; ▼</div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    DATA QUALITY &nbsp;·&nbsp; ETL PIPELINES &nbsp;·&nbsp; PYTHON &nbsp;·&nbsp; SQL &nbsp;·&nbsp; POWER BI &nbsp;·&nbsp; MACHINE LEARNING &nbsp;·&nbsp; MDM &nbsp;·&nbsp; STAR SCHEMA &nbsp;·&nbsp; AWS &nbsp;·&nbsp; GITHUB ACTIONS &nbsp;·&nbsp; DATA QUALITY &nbsp;·&nbsp; ETL PIPELINES &nbsp;·&nbsp; PYTHON &nbsp;·&nbsp; SQL &nbsp;·&nbsp; POWER BI &nbsp;·&nbsp; MACHINE LEARNING &nbsp;·&nbsp; MDM &nbsp;·&nbsp; STAR SCHEMA &nbsp;·&nbsp; AWS &nbsp;·&nbsp; GITHUB ACTIONS &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section>
+  <div class="section-label">// 01</div>
+  <h2 class="section-title"><span class="glitch-wrap" data-text="Projetos">Projetos</span></h2>
+
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+      <div class="project-chrome"><span class="chrome-dot" style="background:#ff5f56"></span><span class="chrome-dot" style="background:#ffbd2e"></span><span class="chrome-dot" style="background:#27c93f"></span><span class="chrome-title">diario-musical.exe</span></div>
+      <div class="project-num">01</div>
+      <div class="project-tags">
+        <span class="tag accent">Data Engineering</span>
+        <span class="tag">ETL</span>
+        <span class="tag">API</span>
+      </div>
+      <h3 class="project-title">Diário<br>Musical</h3>
+      <div class="project-preview"><img src="diario-musical.png" alt="Dashboard Diário Musical"></div>
+      <p class="project-desc">
+        Pipeline automatizado para extração, tratamento e armazenamento do
+        histórico de consumo musical via Spotify API. Data Warehouse com
+        modelagem Star Schema no Supabase (PostgreSQL). ETL executado
+        de hora em hora via GitHub Actions com lógica de upsert incremental.
+      </p>
+      <div class="project-stack">
+        <div class="stack-label">Tech Stack</div>
+        <div class="stack-items">
+          <span class="stack-item">Python</span>
+          <span class="stack-item">Spotipy</span>
+          <span class="stack-item">PostgreSQL</span>
+          <span class="stack-item">GitHub Actions</span>
+          <span class="stack-item">Supabase</span>
+          <span class="stack-item">Power BI</span>
+          <span class="stack-item">Star Schema</span>
+        </div>
+      </div>
+      <a href="https://github.com/Guilhermecst/Diario-Musical" target="_blank" class="project-link">Ver no GitHub</a>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+      <div class="project-chrome"><span class="chrome-dot" style="background:#ff5f56"></span><span class="chrome-dot" style="background:#ffbd2e"></span><span class="chrome-dot" style="background:#27c93f"></span><span class="chrome-title">nfl-stats.exe</span></div>
+      <div class="project-num">02</div>
+      <div class="project-tags">
+        <span class="tag accent">Data Analysis</span>
+        <span class="tag">Sports</span>
+        <span class="tag">Viz</span>
+      </div>
+      <h3 class="project-title">NFL<br>Stats</h3>
+      <div class="project-preview"><img src="nfl-stats.png" alt="Dashboard NFL Stats"></div>
+      <p class="project-desc">
+        Análise estatística de dados da NFL com extração, limpeza e
+        visualização de métricas de desempenho de jogadores e times.
+        Exploração de padrões ofensivos e defensivos ao longo das temporadas
+        com dashboards interativos e insights acionáveis.
+      <br><br>
+      </p>
+      <div class="project-stack">
+        <div class="stack-label">Tech Stack</div>
+        <div class="stack-items">
+          <span class="stack-item">Python</span>
+          <span class="stack-item">Pandas</span>
+          <span class="stack-item">Matplotlib</span>
+          <span class="stack-item">Seaborn</span>
+          <span class="stack-item">SQL</span>
+          <span class="stack-item">Jupyter</span>
+        </div>
+      </div>
+      <a href="https://github.com/Guilhermecst/NFL_Stats" target="_blank" class="project-link">Ver no GitHub</a>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card">
+      <div class="project-chrome"><span class="chrome-dot" style="background:#ff5f56"></span><span class="chrome-dot" style="background:#ffbd2e"></span><span class="chrome-dot" style="background:#27c93f"></span><span class="chrome-title">ibovespa-ml.exe</span></div>
+      <div class="project-num">03</div>
+      <div class="project-tags">
+        <span class="tag accent">Machine Learning</span>
+        <span class="tag">Finance</span>
+        <span class="tag">Predict</span>
+      </div>
+      <h3 class="project-title">Fechamento<br>Ibovespa ML</h3>
+      <p class="project-desc">
+        Modelo preditivo de Machine Learning aplicado ao índice Ibovespa
+        para previsão de fechamento. Engenharia de features financeiras,
+        treinamento e avaliação de modelos de regressão, com pipeline
+        completo de dados históricos da bolsa brasileira.
+      </p>
+      <div class="project-stack">
+        <div class="stack-label">Tech Stack</div>
+        <div class="stack-items">
+          <span class="stack-item">Python</span>
+          <span class="stack-item">Scikit-learn</span>
+          <span class="stack-item">Pandas</span>
+          <span class="stack-item">NumPy</span>
+          <span class="stack-item">Matplotlib</span>
+          <span class="stack-item">yFinance</span>
+        </div>
+      </div>
+      <a href="https://github.com/Guilhermecst/Fechamento-Ibovespa-ML" target="_blank" class="project-link">Ver no GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="pixel-rule">
+
+<!-- EXPERIENCE -->
+<section>
+  <div class="section-label">// 02</div>
+  <h2 class="section-title"><span class="glitch-wrap" data-text="Experiência">Experiência</span></h2>
+
+  <div class="exp-item">
+    <div class="exp-company">Assesso Informática</div>
+    <div class="exp-role">Analista de Dados — Consultoria</div>
+    <div class="exp-period">Projetos em andamento</div>
+    <div class="exp-clients">
+      <span class="client-badge">Natura</span>
+      <span class="client-badge">Claro</span>
+      <span class="client-badge">PepsiCo</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Evolução do MDM para suporte a políticas de D&I na Natura, habilitando comunicações 100% personalizadas por identidade de gênero</li>
+      <li>Análise geoespacial para otimização logística na Claro, reduzindo custos de deslocamento de vendedores em escala nacional</li>
+      <li>Saneamento e enriquecimento de dados com Receita Federal na PepsiCo, mitigando riscos fiscais e operacionais</li>
+      <li>Implementação de fuzzy matching (Python) eliminando duplicatas e substituindo validação manual exaustiva</li>
+      <li>Criação de Data Quality Scorecards com métricas em tempo real para gestão executiva</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="pixel-rule">
+
+<!-- SKILLS -->
+<section>
+  <div class="section-label">// 03</div>
+  <h2 class="section-title"><span class="glitch-wrap" data-text="Skills">Skills</span></h2>
+
+  <div class="skills-wrapper">
+    <div>
+      <div class="skill-group-title">Linguagens & Ferramentas</div>
+
+      <div class="skill-item">
+        <span class="skill-name">Python</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">SQL</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Power BI / DAX</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Machine Learning</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:60%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">AWS</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:40%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Shell Linux</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">Especialidades</div>
+
+      <div class="skill-item">
+        <span class="skill-name">Data Quality / MDM</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">ETL Pipelines</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:60%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Modelagem de Dados</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Web Scraping</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:60%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Estatística</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Inglês B2</span>
+        <div class="skill-bar-wrap"><div class="skill-bar-segs"></div><div class="skill-bar" style="width:72%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="pixel-rule">
+
+<!-- EDUCATION -->
+<section>
+  <div class="section-label">// 04</div>
+  <h2 class="section-title"><span class="glitch-wrap" data-text="Formação">Formação</span></h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Data Analytics</div>
+      <div class="edu-school">FIAP — Pós-graduação</div>
+      <div class="edu-period">MAR 2025 → MAR 2026 (em andamento)</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Análise e Desenvolvimento de Sistemas</div>
+      <div class="edu-school">Faculdade Impacta Tecnologia</div>
+      <div class="edu-period">FEV 2021 → JUN 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Guilherme Muraoka</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/silva-guilherme-costa/" target="_blank" class="footer-link">LinkedIn</a>
+    <a href="https://github.com/Guilhermecst" target="_blank" class="footer-link">GitHub</a>
+    <a href="https://wa.me/5511932905813" target="_blank" class="footer-link">WhatsApp</a>
+    <a href="mailto:silva.guilhermecst@gmail.com" class="footer-link">Email</a>
+  </div>
+  <div style="font-size:0.65rem; color:#333; letter-spacing:0.2em;">SÃO PAULO · SP · BR</div>
+  <div class="y2k-badge">BEST VIEWED IN &nbsp;<span>1024×768</span></div>
+</footer>
+
+<script>
+(function(){
+  const canvas = document.getElementById('data-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes, animId;
+  const ACID = '#c8ff00';
+  const NODE_COUNT = 80;
+  const LINK_DIST = 160;
+
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function mkNode(){
+    return {
+      x: Math.random()*W, y: Math.random()*H,
+      vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4,
+      r: Math.random()*1.8+0.6,
+      label: Math.random()<0.3 ? ['ETL','SQL','ML','API','DW','CSV','JSON','ROW','KEY','IDX','NaN','NULL','AVG','SUM','JOIN'][Math.floor(Math.random()*15)] : null
+    };
+  }
+
+  function init(){
+    resize();
+    nodes = Array.from({length:NODE_COUNT}, mkNode);
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    /* links */
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[j].x-nodes[i].x, dy=nodes[j].y-nodes[i].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<LINK_DIST){
+          const alpha=(1-d/LINK_DIST)*0.25;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x,nodes[i].y);
+          ctx.lineTo(nodes[j].x,nodes[j].y);
+          ctx.strokeStyle=`rgba(200,255,0,${alpha})`;
+          ctx.lineWidth=0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* nodes */
+    nodes.forEach(n=>{
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle=ACID;
+      ctx.fill();
+
+      if(n.label){
+        ctx.font=`10px 'Share Tech Mono', monospace`;
+        ctx.fillStyle='rgba(200,255,0,0.4)';
+        ctx.fillText(n.label, n.x+4, n.y-4);
+      }
+
+      n.x+=n.vx; n.y+=n.vy;
+      if(n.x<0||n.x>W) n.vx*=-1;
+      if(n.y<0||n.y>H) n.vy*=-1;
+    });
+
+    animId=requestAnimationFrame(draw);
+  }
+
+  init();
+  draw();
+  window.addEventListener('resize',()=>{ cancelAnimationFrame(animId); init(); draw(); });
+})();
+</script>
+
+
+<script>
+(function(){
+  const glow = document.getElementById('cg');
+  if(!glow) return;
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+})();
+</script>
+
+</body>
+</html>
